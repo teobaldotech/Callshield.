@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloqueio de Chamadas Suspeitas</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+    h2 { color: #333; }
+    input, button { margin: 5px; padding: 8px; }
+    ul { margin-top: 10px; padding: 0; list-style: none; }
+    li { background: #fff; margin: 5px 0; padding: 10px; border-radius: 5px; }
+    .alerta { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Bloqueio de Chamadas Suspeitas</h2>
+
+  <input type="text" id="numero" placeholder="Digite o número suspeito">
+  <button onclick="bloquearNumero()">Bloquear</button>
+
+  <h3>Números bloqueados:</h3>
+  <ul id="listaBloqueados"></ul>
+
+  <h3>Simulação de chamada:</h3>
+  <input type="text" id="chamada" placeholder="Número que está ligando">
+  <button onclick="simularChamada()">Simular</button>
+  <p id="resultado"></p>
+
+  <script>
+    const bloqueados = [];
+
+    function bloquearNumero() {
+      const numero = document.getElementById('numero').value.trim();
+      if (numero && !bloqueados.includes(numero)) {
+        bloqueados.push(numero);
+        atualizarLista();
+      }
+      document.getElementById('numero').value = '';
+    }
+
+    function atualizarLista() {
+      const lista = document.getElementById('listaBloqueados');
+      lista.innerHTML = '';
+      bloqueados.forEach(num => {
+        const li = document.createElement('li');
+        li.textContent = num;
+        lista.appendChild(li);
+      });
+    }
+
+    function simularChamada() {
+      const numero = document.getElementById('chamada').value.trim();
+      const resultado = document.getElementById('resultado');
+      if (bloqueados.includes(numero)) {
+        resultado.innerHTML = `<span class="alerta">⚠️ Chamada bloqueada: ${numero}</span>`;
+      } else {
+        resultado.innerHTML = `📞 Chamada recebida de: ${numero}`;
+      }
+      document.getElementById('chamada').value = '';
+    }
+  </script>
+</body>
+</html>
